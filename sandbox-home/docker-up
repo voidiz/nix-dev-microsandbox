@@ -1,0 +1,22 @@
+#!/bin/bash
+
+set -euo pipefail
+
+if docker info >/dev/null 2>&1; then
+  echo "docker is already running"
+  exit 0
+fi
+
+mkdir -p /run /var/log /var/lib/docker
+dockerd >/var/log/dockerd.log 2>&1 &
+
+for _ in $(seq 1 40); do
+  docker info >/dev/null 2>&1 && {
+    echo "docker is up"
+    exit 0
+  }
+  sleep 1
+done
+
+echo "error: dockerd did not start; see /var/log/dockerd.log" >&2
+exit 1
