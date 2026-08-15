@@ -46,7 +46,7 @@ run=(
   msb run "$image"
   "${msb_flags[@]}"
   --entrypoint /root/entrypoint.sh
-  -w /root
+  -w /workspace
   -v "$workspace:/workspace"
 )
 

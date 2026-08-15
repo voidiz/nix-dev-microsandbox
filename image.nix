@@ -39,6 +39,7 @@
 
       uv
       nodejs
+      python3
 
       pi-coding-agent
       kiro-cli
@@ -79,6 +80,7 @@ in
     extraCommands = ''
       mkdir -p tmp usr/lib
       chmod 1777 tmp
+      ln -s /bin usr/bin
       printf '%s\n' \
         'NAME="nix-dev-microsandbox"' \
         'ID=microsandbox' \

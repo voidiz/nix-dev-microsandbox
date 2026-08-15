@@ -36,3 +36,8 @@ See `flake.nix`.
 | `msb-package.nix` | msb package for Nix                                                                        |
 | `load-image.sh`   | Build + load the image into msb                                                            |
 | `run-sandbox.sh`  | msb runner: boot the sandbox with volume mounts                                            |
+
+## notes
+
+- msb uses `$HOME/.microsandbox` as a data directory. This can be overridden
+  with `export MSB_HOME=<directory>`.
